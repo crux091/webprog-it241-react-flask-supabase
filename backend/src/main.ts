@@ -11,7 +11,11 @@ async function bootstrap() {
   
   // Enable CORS for frontend communication
   app.enableCors({
-    origin: 'http://localhost:3000', // Next.js default port
+    origin: [
+      'http://localhost:3000', // Local development
+      /\.railway\.app$/, // Railway deployments
+      /\.vercel\.app$/, // Vercel deployments
+    ],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
