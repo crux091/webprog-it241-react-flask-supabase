@@ -1,35 +1,50 @@
 {
-  "name": "guestbook",
-  "version": "1.0.0",
-  "description": "A minimalist guest book application with Next.js, NestJS, and Supabase",
+  "name": "guestbook-system",
+  "version": "2.0.0",
+  "description": "A minimalist Guest Book application with React (Vite) + NestJS + Supabase",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/guest-book.git"
+    "url": "https://github.com/yourusername/guestbook-system.git"
   },
   "keywords": [
     "guestbook",
-    "nextjs",
+    "react",
+    "vite",
     "nestjs",
     "supabase",
     "typescript",
-    "react"
+    "monorepo"
   ],
   "author": "",
   "license": "MIT",
   "scripts": {
-    "setup": "npm run setup:backend && npm run setup:frontend",
-    "setup:backend": "cd backend && npm install",
-    "setup:frontend": "cd frontend && npm install",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" --names \"backend,frontend\" --prefix-colors \"blue,green\"",
-    "dev:backend": "cd backend && npm run start:dev",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\" --names \"server,client\" --prefix-colors \"blue,cyan\"",
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run start:dev",
+    "dev:vercel": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" --names \"backend,frontend\" --prefix-colors \"magenta,green\"",
     "dev:frontend": "cd frontend && npm run dev",
-    "info": "echo 'Guest Book Application v1.0.0 - See README.md for setup instructions'"
+    "dev:backend": "cd backend && npm run start:dev",
+    "build": "npm run build:server && npm run build:client",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install && cd ../frontend && npm install && cd ../backend && npm install",
+    "clean": "rimraf node_modules client/node_modules server/node_modules frontend/node_modules backend/node_modules client/dist server/dist frontend/.next backend/dist",
+    "start": "concurrently \"npm run start:server\" \"npm run start:client\" --names \"server,client\" --prefix-colors \"blue,cyan\"",
+    "start:client": "cd client && npm run preview",
+    "start:server": "cd server && npm run start:prod"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5"
   },
   "workspaces": [
-    "backend",
-    "frontend"
-  ]
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
 }

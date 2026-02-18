@@ -1,0 +1,37 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+
+# Build
+dist
+build
+
+# Environment
+.env
+.env.production
+
+# Editor
+.idea
+.DS_Store
+*.swp
+*.swo
+*.swn
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# OS
+Thumbs.db
+
+# Tests
+coverage
+*.lcov
+.nyc_output
